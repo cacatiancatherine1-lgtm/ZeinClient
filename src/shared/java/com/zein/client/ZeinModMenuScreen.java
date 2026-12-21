@@ -75,7 +75,7 @@ public class ZeinModMenuScreen extends ZeinScreenLogic {
 
     @Override
     protected void onInit() {
-        int mw = Math.min(540, width - 24), mh = Math.min(310, height - 24);
+        int mw = Math.min(640, width - 20), mh = Math.min(350, height - 20);
         int mx = (width - mw) / 2, my = (height - mh) / 2;
         host.setSearchBox(mx + mw - 160, my + 34, 144, 18, search, s -> { search = s; scrollRow = 0; rebuild(mx, my, mw, mh); });
         rebuild(mx, my, mw, mh);
@@ -120,7 +120,7 @@ public class ZeinModMenuScreen extends ZeinScreenLogic {
     @Override
     public void render(ZeinGfx g, int mx, int my, float delta) {
         ZeinTheme.drawBackdrop(g, false);
-        int mw = Math.min(540, width - 24), mh = Math.min(310, height - 24), x = (width - mw) / 2, y = (height - mh) / 2;
+        int mw = Math.min(640, width - 20), mh = Math.min(350, height - 20), x = (width - mw) / 2, y = (height - mh) / 2;
         ZeinTheme.drawGlassPanel(g, x, y, mw, mh, true);
         ZeinTheme.drawBadgeLogo(g, x + 14, y + 9, 18);
         g.text("ZeinClient Mod Menu", x + 38, y + 10, ZeinTheme.TEXT_WHITE);
@@ -136,7 +136,7 @@ public class ZeinModMenuScreen extends ZeinScreenLogic {
     }
     @Override public boolean mouseClicked(double mx, double my, int btn) { if (settingsTarget != null) { settingsTarget = null; return true; } return super.mouseClicked(mx, my, btn); }
     @Override public boolean mouseScrolled(double mx, double my, double dy) {
-        int mw = Math.min(540, width - 24), mh = Math.min(310, height - 24);
+        int mw = Math.min(640, width - 20), mh = Math.min(350, height - 20);
         if (dy < 0) scrollRow++; else if (dy > 0 && scrollRow > 0) scrollRow--;
         rebuild((width - mw) / 2, (height - mh) / 2, mw, mh); return true;
     }

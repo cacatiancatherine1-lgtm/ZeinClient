@@ -5,7 +5,6 @@ import java.util.*;
 public class ZeinWardrobeScreen extends ZeinScreenLogic {
     private final ZeinScreenLogic parent;
     private String tab = "Capes";
-    private float yaw = -16f;
     private static final Map<String, String[]> ITEMS = new LinkedHashMap<>();
     static {
         ITEMS.put("Capes", new String[]{"Cyber Cyan Cape", "Obsidian Cape", "Nebula Cape", "Frost Bite Cape"});
@@ -17,7 +16,6 @@ public class ZeinWardrobeScreen extends ZeinScreenLogic {
         ITEMS.put("Store", new String[]{"Celestial Wings", "Glacier Cape", "Quantum Aura"});
     }
     public ZeinWardrobeScreen(ZeinScreenLogic parent) { this.parent = parent; }
-
     private String getEquipped(String cat) {
         switch (cat) {
             case "Capes": return ZeinConfig.equippedCape; case "Wings": return ZeinConfig.equippedWings;
@@ -40,18 +38,16 @@ public class ZeinWardrobeScreen extends ZeinScreenLogic {
         }
         ZeinConfig.save();
     }
-
     @Override
     protected void onInit() {
-        int mw = Math.min(540, width - 24), mh = Math.min(300, height - 24);
-        int mx = (width - mw) / 2, my = (height - mh) / 2;
-        int tx = mx + 14;
+        int mw = Math.min(640, width - 20), mh = Math.min(340, height - 20);
+        int mx = (width - mw) / 2, my = (height - mh) / 2, tx = mx + 14;
         for (String t : ITEMS.keySet()) {
             int tw = Math.max(44, t.length() * 6 + 14);
             ZeinWidget tb = new ZeinWidget(tx, my + 34, tw, 18, t, () -> { tab = t; init(width, height, host); });
             tb.active = tab.equals(t); widgets.add(tb); tx += tw + 4;
         }
-        int sideW = 148, gridW = mw - sideW - 34;
+        int sideW = 152, gridW = mw - sideW - 34;
         String[] list = ITEMS.getOrDefault(tab, new String[0]);
         int cols = gridW >= 290 ? 3 : 2, gap = 8, cw = (gridW - gap * (cols - 1)) / cols, ch = 56;
         for (int i = 0; i < list.length; i++) {
@@ -62,7 +58,9 @@ public class ZeinWardrobeScreen extends ZeinScreenLogic {
             card.sub = "Free Cosmetic"; card.badge = eq ? "Equipped" : "Equip"; card.active = eq;
             widgets.add(card);
         }
-        int sx = mx + mw - sideW - 12;
+        int sx = mx + mw - sideW - 12, sy = my + 58;
+        int skinH = Math.max(58, Math.min(92, mh - 206));
+        host.setSkinWidget(sx + (sideW - 86) / 2, sy + 26, 86, skinH);
         ZeinWidget others = new ZeinWidget(sx + 8, my + mh - 74, sideW - 16, 18, "Others: " + (ZeinConfig.showOthersCosmetics ? "On" : "Off"), () -> {
             ZeinConfig.showOthersCosmetics = !ZeinConfig.showOthersCosmetics; ZeinConfig.save(); init(width, height, host);
         });
@@ -75,28 +73,28 @@ public class ZeinWardrobeScreen extends ZeinScreenLogic {
         ZeinWidget done = new ZeinWidget(sx + 8, my + mh - 28, sideW - 16, 20, "Done", this::onClose);
         done.accent = true; widgets.add(done);
     }
-
     @Override
     public void render(ZeinGfx g, int mx, int my, float delta) {
         ZeinTheme.drawBackdrop(g, false);
-        int mw = Math.min(540, width - 24), mh = Math.min(300, height - 24), x = (width - mw) / 2, y = (height - mh) / 2;
+        int mw = Math.min(640, width - 20), mh = Math.min(340, height - 20), x = (width - mw) / 2, y = (height - mh) / 2;
         ZeinTheme.drawGlassPanel(g, x, y, mw, mh, true);
         ZeinTheme.drawBadgeLogo(g, x + 14, y + 9, 18);
         g.text("ZeinClient Wardrobe", x + 38, y + 10, ZeinTheme.TEXT_WHITE);
         g.text("All Cosmetics Unlocked Free", x + 38, y + 20, ZeinTheme.ACCENT_CYAN);
-        int sideW = 148, sx = x + mw - sideW - 12, sy = y + 58, sh = mh - 66;
+        int sideW = 152, sx = x + mw - sideW - 12, sy = y + 58, sh = mh - 66;
         ZeinTheme.drawGlassPanel(g, sx, sy, sideW, sh, false);
-        g.centeredText("Equipped Look", sx + sideW / 2, sy + 8, ZeinTheme.TEXT_WHITE);
-        g.centeredText(Minecraft.getInstance().getUser().getName(), sx + sideW / 2, sy + 18, ZeinTheme.ACCENT_CYAN);
-        ZeinTheme.drawCharacterPreview(g, sx + sideW / 2, sy + 70, 1.35f, yaw);
-        int ly = sy + 108;
-        g.text("Cape: " + sn(ZeinConfig.equippedCape), sx + 8, ly, ZeinTheme.TEXT_MUTED);
-        g.text("Wings: " + sn(ZeinConfig.equippedWings), sx + 8, ly + 10, ZeinTheme.TEXT_MUTED);
-        g.text("Hat: " + sn(ZeinConfig.equippedHat), sx + 8, ly + 20, ZeinTheme.TEXT_MUTED);
-        g.text("Pet: " + sn(ZeinConfig.equippedPet), sx + 8, ly + 30, ZeinTheme.TEXT_MUTED);
-        g.text("Tag: " + ZeinConfig.equippedTag, sx + 8, ly + 40, ZeinTheme.ACCENT_CYAN);
+        g.centeredText("Equipped Look", sx + sideW / 2, sy + 6, ZeinTheme.TEXT_WHITE);
+        g.centeredText(Minecraft.getInstance().getUser().getName(), sx + sideW / 2, sy + 16, ZeinTheme.ACCENT_CYAN);
+        int ly = sy + 30 + Math.max(58, Math.min(92, mh - 206));
+        if (ly + 48 < y + mh - 76) {
+            g.text("Cape: " + sn(ZeinConfig.equippedCape), sx + 8, ly, ZeinTheme.TEXT_MUTED);
+            g.text("Wings: " + sn(ZeinConfig.equippedWings), sx + 8, ly + 10, ZeinTheme.TEXT_MUTED);
+            g.text("Hat: " + sn(ZeinConfig.equippedHat), sx + 8, ly + 20, ZeinTheme.TEXT_MUTED);
+            g.text("Pet: " + sn(ZeinConfig.equippedPet), sx + 8, ly + 30, ZeinTheme.TEXT_MUTED);
+            g.text("Tag: " + ZeinConfig.equippedTag, sx + 8, ly + 40, ZeinTheme.ACCENT_CYAN);
+        }
         renderWidgets(g, mx, my);
     }
-    private String sn(String s) { return s.length() > 15 ? s.substring(0, 14) + "." : s; }
+    private String sn(String s) { return s.length() > 16 ? s.substring(0, 15) + "." : s; }
     @Override public void onClose() { ZeinConfig.save(); if (parent != null && ZeinState.bridge != null) ZeinState.bridge.openScreen(parent); else super.onClose(); }
 }
