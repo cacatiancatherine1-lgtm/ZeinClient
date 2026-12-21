@@ -1,0 +1,47 @@
+name: Build ZeinClient Multi-Version
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mc: ["1.21.1","1.21.3","1.21.4","1.21.5","1.21.8","1.21.10","1.21.11","26.1.2","26.2","26.3","26.4.1"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure target
+        id: cfg
+        run: |
+          cp versions/${{ matrix.mc }}.properties gradle.properties
+          if grep -q "unobfuscated=true" gradle.properties; then
+            cp build-unobf.gradle build.gradle
+            echo "java=25" >> $GITHUB_OUTPUT
+          else
+            cp build-remap.gradle build.gradle
+            echo "java=21" >> $GITHUB_OUTPUT
+          fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ steps.cfg.outputs.java }}
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.9.2
+      - run: gradle build --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZeinClient-${{ matrix.mc }}
+          path: build/libs/ZeinClient-${{ matrix.mc }}.jar
+  bundle:
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: all-jars
+          merge-multiple: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zeinclient-all
+          path: all-jars/*.jar

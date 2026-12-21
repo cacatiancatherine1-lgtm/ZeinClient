@@ -1,0 +1,1 @@
+{"required":true,"package":"com.zein.client.mixin","compatibilityLevel":"${compat_level}","client":["ClientBrandRetrieverMixin","OptionInstanceMixin","GameRendererHurtCamMixin","${fov_mixin}"],"injectors":{"defaultRequire":1}}

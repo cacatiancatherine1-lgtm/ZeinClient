@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"zeinclient","version":"${version}","name":"ZeinClient","description":"Official ZeinLauncher Client Mod","environment":"client","entrypoints":{"client":["com.zein.client.ZeinClientMod"]},"mixins":["zeinclient.mixins.json"],"depends":{"fabricloader":">=${loader_version}","minecraft":"${mc_dep}","java":">=${java_ver}","fabric-api":"*"}}
