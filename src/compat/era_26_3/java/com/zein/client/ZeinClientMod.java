@@ -14,17 +14,24 @@ public class ZeinClientMod implements ClientModInitializer {
     public static KeyMapping menuKey, zoomKey;
     @Override public void onInitializeClient() {
         ZeinConfig.load();
-        menuKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.zeinclient.menu", InputConstants.Type.KEYBOARD, InputConstants.KEY_RSHIFT, KeyMapping.Category.MISC));
-        zoomKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.zeinclient.zoom", InputConstants.Type.KEYBOARD, InputConstants.KEY_C, KeyMapping.Category.MISC));
+        ZeinState.bridge = new ZeinCompat();
+        menuKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.zeinclient.menu", InputConstants.Type.KEYBOARD, InputConstants.KEY_RSHIFT, KeyMapping.Category.MISC)); zoomKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.zeinclient.zoom", InputConstants.Type.KEYBOARD, InputConstants.KEY_C, KeyMapping.Category.MISC));
         HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath("zeinclient","hud"), (g, tc) -> ZeinHud.render(g));
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             ZeinState.tick(mc);
             ZeinState.zooming = zoomKey.isDown();
-            while (menuKey.consumeClick()) mc.gui.setScreen(new ZeinConfigScreen(null));
+            while (menuKey.consumeClick()) mc.gui.setScreen(new ZeinScreenHost(new ZeinModMenuScreen(null)));
         });
         ScreenEvents.AFTER_INIT.register((mc, scr, sw, sh) -> {
-            if (scr instanceof PauseScreen || scr instanceof TitleScreen) {
-                Screens.getWidgets(scr).add(Button.builder(Component.literal("ZeinClient"), b -> mc.gui.setScreen(new ZeinConfigScreen(scr))).bounds(6, 6, 84, 20).build());
+            if (scr instanceof TitleScreen) {
+                if (ZeinConfig.titleUi && !ZeinState.bypassTitleOnce) {
+                    mc.execute(() -> mc.gui.setScreen(new ZeinScreenHost(new ZeinTitleScreen())));
+                    return;
+                }
+                ZeinState.bypassTitleOnce = false;
+                Screens.getWidgets(scr).add(Button.builder(Component.literal("ZeinClient"), b -> mc.gui.setScreen(new ZeinScreenHost(new ZeinModMenuScreen(null), scr))).bounds(6, 6, 84, 20).build());
+            } else if (scr instanceof PauseScreen) {
+                Screens.getWidgets(scr).add(Button.builder(Component.literal("ZeinClient"), b -> mc.gui.setScreen(new ZeinScreenHost(new ZeinModMenuScreen(null), scr))).bounds(6, 6, 84, 20).build());
             }
         });
     }
