@@ -11,7 +11,7 @@ public class ZeinCompat implements ZeinBridge {
     @Override public void openSingleplayer(Object p) { Minecraft mc = Minecraft.getInstance(); mc.gui.setScreen(new SelectWorldScreen((Screen) p)); }
     @Override public void openMultiplayer(Object p) { Minecraft mc = Minecraft.getInstance(); mc.gui.setScreen(new JoinMultiplayerScreen((Screen) p)); }
     @Override public void openRealms(Object p) { Minecraft mc = Minecraft.getInstance(); mc.gui.setScreen(new RealmsMainScreen((Screen) p)); }
-    @Override public void openOptions(Object p) { Minecraft mc = Minecraft.getInstance(); mc.gui.setScreen(new OptionsScreen((Screen) p, mc.options, false)); }
+    @Override public void openOptions(Object p) { Minecraft mc = Minecraft.getInstance(); mc.gui.setScreen(new OptionsScreen((Screen) p, mc.options)); }
     @Override public void closeScreen(Object s) { Minecraft mc = Minecraft.getInstance(); mc.gui.setScreen((s instanceof ZeinScreenHost h) ? h.vanillaParent : null); }
     @Override public boolean isHudHidden(Minecraft mc) { return mc.gui.hud.isHidden(); }
     @Override public boolean hasOpenScreen(Minecraft mc) { return mc.gui.screen() != null; }
