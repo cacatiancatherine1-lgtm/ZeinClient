@@ -18,7 +18,7 @@ jobs:
             echo "java=25" >> $GITHUB_OUTPUT
           else
             cp build-remap.gradle build.gradle
-            echo "java=21" >> $GITHUB_OUTPUT
+            echo "java=25" >> $GITHUB_OUTPUT
           fi
       - uses: actions/setup-java@v4
         with:
