@@ -97,6 +97,6 @@ public class ZeinHudRenderer {
     }
     private static void dk(ZeinGfx g, String l, int x, int y, int bw, boolean dn) {
         g.fill(x,y,x+bw,y+18, dn?0xDD00E5FF:0xAA0A1526); ZeinTheme.drawBorder(g,x,y,bw,18, dn?ZeinTheme.TEXT_WHITE:ZeinTheme.BORDER_GLASS);
-        g.centeredText(l, x+bw/2, y+5, dn?ZeinTheme.TEXT_DARK:ZeinTheme.TEXT_WHITE);
+        g.centeredText(l, x+bw/2, y+5, dn?0xFF06101E:ZeinTheme.TEXT_WHITE);
     }
 }
