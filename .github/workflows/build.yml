@@ -1,4 +1,4 @@
-name: Build ZeinClient Multi-Version
+name: Build ZeinClient
 on: [push, workflow_dispatch]
 jobs:
   build:
